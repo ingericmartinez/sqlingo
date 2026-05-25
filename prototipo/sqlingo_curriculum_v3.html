@@ -1,0 +1,404 @@
+
+<h2 class="sr-only">SQLingo mapa de mundos rediseñado — currículo enfocado en reportes nivel intermedio</h2>
+
+<div style="padding:1rem 0; display:flex; flex-direction:column; align-items:center; gap:10px;">
+  <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+    <button onclick="go('home')" data-tab="home" style="font-size:11px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-info);color:var(--color-text-info);cursor:pointer;font-weight:500;">🏠 Inicio</button>
+    <button onclick="go('lessons')" data-tab="lessons" style="font-size:11px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:none;color:var(--color-text-secondary);cursor:pointer;">📚 Lecciones</button>
+    <button onclick="go('engines')" data-tab="engines" style="font-size:11px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:none;color:var(--color-text-secondary);cursor:pointer;">⚙️ Motores</button>
+    <button onclick="go('profile')" data-tab="profile" style="font-size:11px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:none;color:var(--color-text-secondary);cursor:pointer;">🎮 Perfil</button>
+  </div>
+
+  <div style="width:340px;background:var(--color-background-secondary);border-radius:32px;border:1px solid var(--color-border-secondary);overflow:hidden;">
+    <div style="padding:10px 20px 6px;display:flex;justify-content:space-between;align-items:center;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);">
+      <span style="font-size:11px;font-weight:500;color:var(--color-text-secondary);">9:41</span>
+      <div style="display:flex;align-items:center;gap:4px;">
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0" y="1" width="22" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1"/><rect x="22.5" y="3.5" width="2" height="5" rx="1" fill="currentColor" opacity=".4"/><rect x="1" y="2" width="16" height="8" rx="1" fill="currentColor"/></svg>
+      </div>
+    </div>
+    <div id="sc" style="background:var(--color-background-primary);min-height:580px;max-height:580px;overflow-y:auto;"></div>
+    <div style="display:flex;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:6px 0 16px;">
+      <button onclick="go('home')" data-tb="home" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;cursor:pointer;padding:6px 0;color:var(--color-text-info);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span style="font-size:9px;font-weight:500;">Inicio</span>
+      </button>
+      <button onclick="go('lessons')" data-tb="lessons" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;cursor:pointer;padding:6px 0;color:var(--color-text-tertiary);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <span style="font-size:9px;font-weight:500;">Aprender</span>
+      </button>
+      <button onclick="go('engines')" data-tb="engines" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;cursor:pointer;padding:6px 0;color:var(--color-text-tertiary);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <span style="font-size:9px;font-weight:500;">Motores</span>
+      </button>
+      <button onclick="go('profile')" data-tb="profile" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;cursor:pointer;padding:6px 0;color:var(--color-text-tertiary);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span style="font-size:9px;font-weight:500;">Yo</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function stars(n,max){let s='';for(let i=0;i<max;i++)s+=`<span style="font-size:12px;color:${i<n?'#f59e0b':'var(--color-border-secondary)'};">★</span>`;return s;}
+function hearts(n){let h='';for(let i=0;i<5;i++)h+=`<span style="font-size:13px;color:${i<n?'#ef4444':'var(--color-border-secondary)'};">♥</span>`;return h;}
+
+const WORLDS = [
+  {
+    num:0, emoji:'🗺️', title:'Mundo 0 — El terreno',
+    sub:'Antes de escribir una sola línea',
+    color:'secondary', status:'done',
+    why:'Entiende qué estás consultando antes de consultarlo.',
+    lessons:[
+      {t:'BD vs Excel: ¿cuál es la diferencia?', d:'La analogía que todo principiante necesita', s:'done', stars:3},
+      {t:'Tablas, filas y columnas', d:'El ABC del modelo relacional en 5 minutos', s:'done', stars:3},
+      {t:'¿Qué hace un motor de BD?', d:'MySQL, PostgreSQL y SQLite explicados sin tecnicismos', s:'done', stars:2},
+      {t:'Instala tu herramienta', d:'Guía paso a paso para tu sistema operativo', s:'done', stars:3},
+    ]
+  },
+  {
+    num:1, emoji:'🔍', title:'Mundo 1 — Tu primera consulta',
+    sub:'SELECT, WHERE, ORDER BY',
+    color:'info', status:'done',
+    why:'Aprende a pedirle datos a una BD como si le hablaras.',
+    lessons:[
+      {t:'SELECT y FROM', d:'Cómo pedirle columnas específicas a una tabla', s:'done', stars:3},
+      {t:'WHERE: el filtro mágico', d:'Condiciones simples para acotar tus resultados', s:'done', stars:3},
+      {t:'AND, OR y NOT', d:'Combina condiciones sin enredarte', s:'done', stars:3},
+      {t:'ORDER BY y LIMIT', d:'Ordena y limita cuántos resultados ves', s:'done', stars:2},
+      {t:'NULL: el valor misterioso', d:'IS NULL, IS NOT NULL y por qué importa', s:'done', stars:2},
+    ]
+  },
+  {
+    num:2, emoji:'🧮', title:'Mundo 2 — Cuenta y resume',
+    sub:'Funciones de agregación',
+    color:'warning', status:'active',
+    why:'Aquí empieza el SQL de reportes de verdad.',
+    lessons:[
+      {t:'COUNT: cuántos hay', d:'La función más usada en cualquier reporte', s:'done', stars:3},
+      {t:'SUM y AVG', d:'Totales y promedios en una línea', s:'active', pct:60},
+      {t:'MIN, MAX y DISTINCT', d:'Extremos y valores únicos', s:'lock'},
+      {t:'GROUP BY: agrupa por categoría', d:'El corazón de los reportes agrupados', s:'lock'},
+      {t:'HAVING: filtra tus grupos', d:'Como WHERE pero para grupos', s:'lock'},
+      {t:'Proyecto: reporte de ventas', d:'Un reporte real con datos de una tiendita', s:'lock', project:true},
+    ]
+  },
+  {
+    num:3, emoji:'📅', title:'Mundo 3 — Fechas y texto',
+    sub:'Funciones para reportes del día a día',
+    color:'success', status:'lock',
+    why:'El 80% de los reportes reales involucran fechas o texto.',
+    lessons:[
+      {t:'Tipos de datos: VARCHAR, INT, DATE', d:'Entiende qué tipo de dato vive en cada columna', s:'lock'},
+      {t:'Formatear fechas', d:'DATE_FORMAT, YEAR(), MONTH(), DAY()', s:'lock'},
+      {t:'Filtrar por rango de fechas', d:'Reportes por semana, mes y año', s:'lock'},
+      {t:'CONCAT y TRIM', d:'Limpiar y combinar texto en tus resultados', s:'lock'},
+      {t:'CASE WHEN: semáforos en reportes', d:'Clasifica resultados con lógica condicional', s:'lock'},
+      {t:'Proyecto: reporte mensual', d:'Ventas por mes con etiquetas personalizadas', s:'lock', project:true},
+    ]
+  },
+  {
+    num:4, emoji:'🔗', title:'Mundo 4 — Une tablas',
+    sub:'JOINs para reportes multi-tabla',
+    color:'danger', status:'lock',
+    why:'Los datos reales siempre están en más de una tabla.',
+    lessons:[
+      {t:'¿Por qué existen los JOINs?', d:'El problema que resuelven, con un ejemplo visual', s:'lock'},
+      {t:'INNER JOIN', d:'Solo los registros que hacen match en ambas tablas', s:'lock'},
+      {t:'LEFT JOIN', d:'Todos los de la izquierda, aunque no tengan pareja', s:'lock'},
+      {t:'JOIN con más de dos tablas', d:'Clientes + pedidos + productos en una query', s:'lock'},
+      {t:'Aliases en JOINs', d:'Código limpio cuando trabajas con varias tablas', s:'lock'},
+      {t:'Proyecto: reporte de clientes', d:'Quién compró qué y cuándo, con nombres reales', s:'lock', project:true},
+    ]
+  },
+  {
+    num:5, emoji:'🚀', title:'Mundo 5 — Reportes avanzados',
+    sub:'Subconsultas, CTEs y CASE anidado',
+    color:'secondary', status:'lock',
+    why:'Aquí ya puedes hacer el 90% de los reportes que te piden en el trabajo.',
+    lessons:[
+      {t:'Subconsultas básicas', d:'Una query dentro de otra para filtros complejos', s:'lock'},
+      {t:'WITH (CTE): queries legibles', d:'Organiza queries largas sin volverte loco', s:'lock'},
+      {t:'CASE WHEN anidado', d:'Lógica múltiple dentro de una sola columna', s:'lock'},
+      {t:'TOP N por categoría', d:'Los 3 mejores vendedores por región, por ejemplo', s:'lock'},
+      {t:'Detectar duplicados', d:'Encuentra registros repetidos en tu tabla', s:'lock'},
+      {t:'Proyecto final: dashboard en SQL', d:'5 queries que alimentan un dashboard real', s:'lock', project:true},
+    ]
+  },
+  {
+    num:6, emoji:'💼', title:'Mundo 6 — SQL en el trabajo real',
+    sub:'Lo que nadie te enseña en un curso',
+    color:'secondary', status:'lock',
+    why:'La diferencia entre saber SQL y saber usarlo en un equipo.',
+    lessons:[
+      {t:'Cómo leer un error de SQL', d:'Descodifica mensajes de error sin pánico', s:'lock'},
+      {t:'Convenciones de nombres', d:'snake_case, prefijos y buenas prácticas de equipo', s:'lock'},
+      {t:'SQL Injection en 5 minutos', d:'Por qué no debes construir queries con strings', s:'lock'},
+      {t:'MySQL vs PostgreSQL: diferencias clave', d:'Lo que cambia entre motores en la práctica diaria', s:'lock'},
+      {t:'Cómo documentar tus queries', d:'Comentarios que ayudan, no que estorban', s:'lock'},
+    ]
+  },
+];
+
+const S = {
+home:()=>`
+<div style="padding:16px;">
+  <div style="background:var(--color-background-info);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <p style="font-size:13px;color:var(--color-text-info);margin:0 0 2px;opacity:.8;">¡Hola de nuevo!</p>
+      <p style="font-size:20px;font-weight:500;margin:0;color:var(--color-text-info);">Eric 👋</p>
+      <p style="font-size:11px;color:var(--color-text-info);margin:4px 0 0;opacity:.75;">llevas 7 días seguidos. ¡No te rajes!</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--color-background-warning);display:flex;align-items:center;justify-content:center;font-size:24px;">🔥</div>
+      <p style="font-size:10px;font-weight:500;color:var(--color-text-info);margin:4px 0 0;opacity:.8;">racha</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+    <div style="background:var(--color-background-warning);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:4px;">
+      <span style="font-size:12px;">🪙</span><span style="font-size:12px;font-weight:500;color:var(--color-text-warning);">340 monedas</span>
+    </div>
+    <div style="background:var(--color-background-success);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:4px;">
+      <span style="font-size:12px;">⚡</span><span style="font-size:12px;font-weight:500;color:var(--color-text-success);">Nivel 4</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:2px;padding:5px 10px;background:var(--color-background-secondary);border-radius:20px;">${hearts(4)}</div>
+  </div>
+
+  <div style="border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:14px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+      <div>
+        <p style="font-size:10px;color:var(--color-text-tertiary);margin:0 0 2px;text-transform:uppercase;letter-spacing:.04em;">Donde lo dejaste</p>
+        <p style="font-size:15px;font-weight:500;margin:0;color:var(--color-text-primary);">SUM y AVG</p>
+        <p style="font-size:11px;color:var(--color-text-tertiary);margin:2px 0 0;">Mundo 2 · Cuenta y resume 🧮</p>
+      </div>
+      <span style="font-size:10px;background:var(--color-background-warning);color:var(--color-text-warning);padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap;margin-left:8px;">Lec. 2/6</span>
+    </div>
+    <div style="height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;margin-bottom:6px;">
+      <div style="width:28%;height:100%;background:var(--color-text-info);border-radius:4px;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:11px;color:var(--color-text-tertiary);">Mundo 2 de 6</span>
+      <div>${stars(2,5)}</div>
+    </div>
+  </div>
+
+  <button onclick="go('lessons')" style="width:100%;padding:14px;background:var(--color-background-success);border:none;border-radius:var(--border-radius-lg);cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;">
+    <svg width="13" height="13" viewBox="0 0 13 13"><polygon points="2,1 12,6.5 2,12" fill="currentColor" style="color:var(--color-text-success)"/></svg>
+    <span style="font-size:15px;font-weight:500;color:var(--color-text-success);">¡Seguir aprendiendo!</span>
+  </button>
+
+  <div style="border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:14px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="font-size:16px;">🎯</span>
+        <p style="font-size:13px;font-weight:500;margin:0;color:var(--color-text-primary);">Reto del día</p>
+      </div>
+      <span style="font-size:10px;background:var(--color-background-warning);color:var(--color-text-warning);padding:2px 8px;border-radius:20px;font-weight:500;">+50 🪙</span>
+    </div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 10px;">Tienes una tabla <span style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;">ventas</span> con columna <span style="font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;">monto</span>. ¿Cómo sacas el ticket promedio?</p>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);line-height:1.7;">SELECT _____(monto)<br>FROM ventas;</div>
+    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+      ${['SUM()','COUNT()','AVG()','MAX()'].map((o,i)=>`<button style="font-size:11px;padding:6px 12px;border-radius:20px;border:0.5px solid ${i===2?'var(--color-border-success)':'var(--color-border-secondary)'};background:${i===2?'var(--color-background-success)':'none'};color:${i===2?'var(--color-text-success)':'var(--color-text-secondary)'};cursor:pointer;font-family:var(--font-mono);">${o}</button>`).join('')}
+    </div>
+  </div>
+
+  <p style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;">Ya dominas</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    ${[['🗺️','BD vs Excel'],['🔍','SELECT'],['🎯','WHERE'],['📊','ORDER BY'],['🧮','COUNT']].map(([e,l])=>`<div style="background:var(--color-background-secondary);border-radius:20px;padding:5px 10px;display:flex;align-items:center;gap:4px;"><span style="font-size:12px;">${e}</span><span style="font-size:11px;color:var(--color-text-secondary);font-weight:500;">${l}</span></div>`).join('')}
+  </div>
+</div>`,
+
+lessons:()=>`
+<div style="padding:16px;">
+  <p style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px;">Tu aventura SQL 🗺️</p>
+  <p style="font-size:12px;color:var(--color-text-tertiary);margin:0 0 4px;">7 mundos · 42 lecciones · sin necesitar ser DBA</p>
+  <div style="background:var(--color-background-success);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:16px;display:flex;gap:8px;align-items:center;">
+    <span style="font-size:14px;">🎯</span>
+    <p style="font-size:11px;color:var(--color-text-success);margin:0;line-height:1.5;">Meta: que puedas hacer reportes reales sin depender de nadie.</p>
+  </div>
+  ${WORLDS.map((w,wi)=>{
+    const done=w.status==='done', active=w.status==='active', locked=w.status==='lock';
+    const wBg=done?'var(--color-background-success)':active?'var(--color-background-info)':'var(--color-background-secondary)';
+    const wTc=done?'var(--color-text-success)':active?'var(--color-text-info)':'var(--color-text-tertiary)';
+    const doneCount=w.lessons.filter(l=>l.s==='done').length;
+    const pct=Math.round(doneCount/w.lessons.length*100);
+    return `
+    <div style="margin-bottom:14px;opacity:${locked?.55:1};">
+      <!-- World header -->
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:6px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:${wBg};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${w.emoji}</div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <p style="font-size:13px;font-weight:500;margin:0;color:${locked?'var(--color-text-tertiary)':'var(--color-text-primary)'};">${w.title}</p>
+              <p style="font-size:11px;color:var(--color-text-tertiary);margin:1px 0 0;">${w.sub}</p>
+            </div>
+            ${!locked?`<span style="font-size:10px;font-weight:500;color:${wTc};margin-left:8px;flex-shrink:0;">${pct}%</span>`:''}
+          </div>
+          ${active?`<div style="height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden;margin-top:6px;"><div style="width:${pct}%;height:100%;background:var(--color-text-info);border-radius:2px;"></div></div>`:''}
+          ${done?`<div style="margin-top:4px;">${stars(3,3)}</div>`:''}
+        </div>
+      </div>
+      <!-- Why this world -->
+      <div style="margin-left:54px;margin-bottom:6px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:7px 10px;">
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0;font-style:italic;">"${w.why}"</p>
+      </div>
+      <!-- Lessons -->
+      <div style="margin-left:54px;display:flex;flex-direction:column;gap:4px;">
+        ${w.lessons.map(l=>{
+          const ld=l.s==='done',la=l.s==='active',ll=l.s==='lock';
+          return `
+          <div style="display:flex;align-items:center;gap:8px;background:var(--color-background-primary);border-radius:var(--border-radius-md);border:0.5px solid ${l.project?'var(--color-border-warning)':'var(--color-border-tertiary)'};padding:8px 10px;${ll?'opacity:.5':''};${l.project?'background:var(--color-background-warning)':''}"  >
+            <div style="width:20px;height:20px;border-radius:50%;background:${ld?'var(--color-background-success)':la?'var(--color-background-info)':'var(--color-background-secondary)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              ${ld?`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-success)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`:la?`<svg width="7" height="8" viewBox="0 0 8 10"><polygon points="1,1 8,5 1,9" fill="var(--color-text-info)"/></svg>`:`<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <p style="font-size:12px;font-weight:${l.project?'500':'400'};margin:0;color:${l.project?'var(--color-text-warning)':ll?'var(--color-text-tertiary)':'var(--color-text-primary)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.project?'🏆 ':''} ${l.t}</p>
+              <p style="font-size:10px;color:${l.project?'var(--color-text-warning)':'var(--color-text-tertiary)'};margin:0;opacity:${l.project?.8:1};">${l.d}</p>
+            </div>
+            ${ld?`<div style="flex-shrink:0;">${stars(l.stars,3)}</div>`:''}
+            ${la?`<span style="font-size:9px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 6px;border-radius:20px;font-weight:500;flex-shrink:0;">Aquí</span>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+      ${wi<WORLDS.length-1?`<div style="margin-left:54px;margin-top:10px;height:1px;background:var(--color-border-tertiary);"></div>`:''}
+    </div>`;
+  }).join('')}
+</div>`,
+
+engines:()=>{
+  const engs=[
+    {abbr:'My',name:'MySQL',sub:'El más popular del planeta',emoji:'🐬',
+     desc:'Si no sabes por dónde empezar, empieza aquí.',badge:'Para empezar',badgeC:'success',color:'warning',
+     tools:[
+       {n:'MySQL Workbench',t:'oficial',d:'Gratis · Diseño ER visual · Windows/Mac/Linux'},
+       {n:'SQLyog (Webyog)',t:'recomendado',d:'Freemium · La interfaz más amigable del ecosistema'},
+       {n:'DBeaver',t:'universal',d:'Gratis · Open Source · Soporta casi cualquier BD'},
+     ]},
+    {abbr:'Pg',name:'PostgreSQL',sub:'El SQL más completo',emoji:'🐘',
+     desc:'Más potente. Si vas a trabajar en startups o proyectos serios, lo vas a ver mucho.',
+     badge:'El pro-choice',badgeC:'info',color:'info',
+     tools:[
+       {n:'pgAdmin 4',t:'oficial',d:'Gratis · Corre en el navegador · Fácil de instalar'},
+       {n:'TablePlus',t:'moderno',d:'Freemium · Muy rápido · Favorito en macOS'},
+       {n:'DBeaver',t:'universal',d:'Gratis · También sirve para MySQL y SQLite'},
+     ]},
+    {abbr:'SL',name:'SQLite',sub:'Sin instalar nada',emoji:'🪶',
+     desc:'Cero configuración. El mejor aliado para practicar sin dramas.',
+     badge:'Más fácil',badgeC:'success',color:'secondary',
+     tools:[
+       {n:'DB Browser for SQLite',t:'oficial',d:'Gratis · Abre un archivo y ya · Súper ligero'},
+       {n:'SQLiteOnline.com',t:'web',d:'Sin instalar nada · Ideal para el primer día'},
+     ]},
+  ];
+  return `
+  <div style="padding:16px;">
+    <p style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px;">Elige tu arma ⚔️</p>
+    <p style="font-size:12px;color:var(--color-text-tertiary);margin:0 0 14px;">Motores más usados y sus herramientas</p>
+    ${engs.map((e,i)=>`
+      ${i>0?`<div style="height:0.5px;background:var(--color-border-tertiary);margin:14px 0;"></div>`:''}
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="width:42px;height:42px;border-radius:14px;background:var(--color-background-${e.color});display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${e.emoji}</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:1px;">
+            <p style="font-size:15px;font-weight:500;margin:0;color:var(--color-text-primary);">${e.name}</p>
+            <span style="font-size:10px;background:var(--color-background-${e.badgeC});color:var(--color-text-${e.badgeC});padding:1px 8px;border-radius:20px;font-weight:500;">${e.badge}</span>
+          </div>
+          <p style="font-size:11px;color:var(--color-text-tertiary);margin:0;">${e.sub}</p>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 10px;padding-left:52px;">${e.desc}</p>
+      <div style="padding-left:52px;display:flex;flex-direction:column;gap:5px;">
+        ${e.tools.map(t=>`
+          <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+              <p style="font-size:12px;font-weight:500;margin:0;color:var(--color-text-primary);">${t.n}</p>
+              <span style="font-size:9px;color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary);padding:1px 7px;border-radius:20px;flex-shrink:0;margin-left:6px;">${t.t}</span>
+            </div>
+            <p style="font-size:11px;color:var(--color-text-tertiary);margin:0;">${t.d}</p>
+          </div>`).join('')}
+      </div>`).join('')}
+  </div>`;
+},
+
+profile:()=>`
+<div style="padding:16px;">
+  <div style="background:var(--color-background-info);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:14px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      <div style="width:54px;height:54px;border-radius:50%;background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;color:var(--color-text-info);flex-shrink:0;">ER</div>
+      <div>
+        <p style="font-size:17px;font-weight:500;margin:0;color:var(--color-text-info);">Eric R.</p>
+        <p style="font-size:11px;color:var(--color-text-info);margin:0;opacity:.8;">SQL Explorer · Nivel 4 🗺️</p>
+      </div>
+      <div style="margin-left:auto;text-align:center;">
+        <p style="font-size:22px;font-weight:500;margin:0;color:var(--color-text-info);">🔥7</p>
+        <p style="font-size:9px;color:var(--color-text-info);margin:0;opacity:.75;">días racha</p>
+      </div>
+    </div>
+    <div style="height:6px;background:var(--color-background-primary);border-radius:3px;overflow:hidden;opacity:.4;margin-bottom:4px;">
+      <div style="width:65%;height:100%;background:var(--color-text-info);border-radius:3px;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;">
+      <span style="font-size:10px;color:var(--color-text-info);opacity:.75;">340 / 500 XP para Nivel 5</span>
+      <span style="font-size:10px;color:var(--color-text-info);opacity:.75;">65%</span>
+    </div>
+  </div>
+
+  <div style="border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:14px;margin-bottom:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div>
+        <p style="font-size:14px;font-weight:500;margin:0;color:var(--color-text-primary);">Plan Premium ✨</p>
+        <p style="font-size:11px;color:var(--color-text-tertiary);margin:0;">Todo incluido · Sin anuncios · Sin trampa</p>
+      </div>
+      <div style="text-align:right;">
+        <p style="font-size:22px;font-weight:500;margin:0;color:var(--color-text-primary);">$130</p>
+        <p style="font-size:10px;color:var(--color-text-tertiary);margin:0;">MXN / mes</p>
+      </div>
+    </div>
+    <div style="height:0.5px;background:var(--color-border-tertiary);margin-bottom:10px;"></div>
+    ${['7 mundos · 42 lecciones enfocadas en reportes','Ejercicios con datos de negocios reales','3 proyectos prácticos por mundo','Guías de instalación para cada motor','Certificado descargable al terminar'].map(f=>`
+      <div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;">
+        <svg width="13" height="13" style="flex-shrink:0;margin-top:1px;" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span style="font-size:12px;color:var(--color-text-secondary);">${f}</span>
+      </div>`).join('')}
+  </div>
+
+  <p style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 8px;">Tus trofeos 🏆</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px;">
+    ${[
+      {e:'🗺️',l:'¡Ya entendí qué es!',c:'secondary'},
+      {e:'🔍',l:'Rey del SELECT',c:'info'},
+      {e:'🧮',l:'Contador nato',c:'warning'},
+      {e:'🔗',l:'JOIN master',c:'danger',lock:true},
+    ].map(b=>`
+      <div style="background:var(--color-background-${b.c});border-radius:var(--border-radius-md);padding:10px 12px;display:flex;align-items:center;gap:8px;opacity:${b.lock?.4:1};">
+        <span style="font-size:22px;">${b.e}</span>
+        <p style="font-size:11px;font-weight:500;margin:0;color:var(--color-text-${b.c});">${b.l}</p>
+      </div>`).join('')}
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+    ${[['2/7','mundos completados'],['🪙 340','monedas ganadas'],['🔥 7','días de racha'],['48','ejercicios resueltos']].map(([v,l])=>`
+      <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;">
+        <p style="font-size:20px;font-weight:500;margin:0;color:var(--color-text-primary);">${v}</p>
+        <p style="font-size:10px;color:var(--color-text-tertiary);margin:2px 0 0;">${l}</p>
+      </div>`).join('')}
+  </div>
+</div>`
+};
+
+function go(n){
+  document.getElementById('sc').innerHTML=S[n]();
+  document.getElementById('sc').scrollTop=0;
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    const a=b.dataset.tab===n;
+    b.style.background=a?'var(--color-background-info)':'none';
+    b.style.color=a?'var(--color-text-info)':'var(--color-text-secondary)';
+    b.style.border=a?'0.5px solid var(--color-border-info)':'0.5px solid var(--color-border-tertiary)';
+  });
+  document.querySelectorAll('[data-tb]').forEach(b=>{
+    b.style.color=b.dataset.tb===n?'var(--color-text-info)':'var(--color-text-tertiary)';
+  });
+}
+go('home');
+</script>
